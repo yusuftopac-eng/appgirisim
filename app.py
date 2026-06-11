@@ -81,8 +81,17 @@ else:
                             vote(opt2['id'], opt2['votes'])
                             st.toast("Oyun buluta kaydedildi!")
                     st.divider()
-
+    # SEKME 1: OYLAMA
+    with tab1:
+        st.header("Başkalarının Kararsızlıkları")
+        
+        # --- HATA AYIKLAMA İÇİN EKLENEN SATIR ---
+        st.warning(f"Bağlanmaya çalışılan adres: {st.secrets['supabase']['url']}")
+        # ---------------------------------------
+        
+        polls = get_polls()
     # SEKME 2: YENİ ANKET
+    
     with tab2:
         st.header("Kararsızlığını Paylaş")
         q = st.text_input("Neyde kararsız kaldın?")
